@@ -1,0 +1,24 @@
+{
+  "game": "Pokémon Offese 2",
+  "latest": {
+    "version": "1.1.2",
+    "sha1": "cdf8487023496756aece2903ff5d67138e57c35d",
+    "size": 33554432,
+    "date": "2026-12-28",
+    "notes": []
+  },
+  "patches": [
+    {
+      "from_version": "1.0",
+      "from_sha1": "e893a9fb96e5a4b1cb141c7f5f0ec014c3561120",
+      "file": "patches/e893a9fb96e5-to-v1.1.2.bps",
+      "size": 566578
+    },
+    {
+      "from_version": "1.1",
+      "from_sha1": "047315c1df8978d42d95ee7bacffc50ee3676c8e",
+      "file": "patches/047315c1df89-to-v1.1.2.bps",
+      "size": 349738
+    }
+  ]
+}

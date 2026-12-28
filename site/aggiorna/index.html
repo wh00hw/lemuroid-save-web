@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aggiorna Pokémon Offese 2</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12102a">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #12102a; --card: #211d4d; --card2: #2a2560; --line: #3a3480;
+    --ink: #f4f2ff; --muted: #aaa4d6;
+    --accent: #c6ff4d; --accent-ink: #14210a; --violet: #9d8cff; --pink: #ff7ac3;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); min-height: 100vh;
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(900px 500px at 110% -10%, #4a2f9c55, transparent 60%),
+      radial-gradient(700px 500px at -20% 110%, #c6ff4d1f, transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    -webkit-tap-highlight-color: transparent;
+  }
+  main { max-width: 560px; margin: 0 auto; padding: 18px 16px 48px; }
+  [hidden] { display: none !important; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+  .logo { width: 34px; height: 34px; flex: none; }
+  .brand { font: 700 .95rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .brand small { display: block; color: var(--muted); font-weight: 400; letter-spacing: .04em; margin-top: 4px; text-transform: none; }
+  .eyebrow { font: 700 .72rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  h1 { font-size: 1.75rem; line-height: 1.15; margin: 0 0 10px; letter-spacing: -.01em; }
+  h1 em { font-style: normal; color: var(--accent); }
+  p { margin: 0 0 12px; }
+  .lead { color: var(--muted); }
+  .card { background: linear-gradient(180deg, var(--card), #1c1943); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin: 16px 0; }
+  .version { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .version b { font: 700 2.2rem/1 var(--mono); color: var(--accent); }
+  .version span { color: var(--muted); font-size: .92rem; }
+  ul.notes { margin: 12px 0 0; padding-left: 1.2em; }
+  ul.notes li { margin-bottom: 4px; }
+  ol.how { counter-reset: n; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ol.how li { counter-increment: n; display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; }
+  ol.how li::before { content: counter(n); width: 30px; height: 30px; border-radius: 50%; background: var(--card2); border: 1px solid var(--line); color: var(--accent); font: 700 .9rem/28px var(--mono); text-align: center; }
+  button, .btn { font: inherit; color: var(--ink); background: var(--card2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; transition: transform .08s, filter .15s; }
+  button:active { transform: scale(.97); }
+  button.primary { width: 100%; padding: 16px; font-size: 1.08rem; font-weight: 700; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 24px #c6ff4d33; }
+  button.ghost { width: 100%; background: transparent; margin-top: 10px; }
+  button:disabled { opacity: .45; pointer-events: none; }
+  .result { border-radius: 18px; padding: 16px; margin: 16px 0; border: 1px solid var(--line); background: var(--card); animation: pop .3s ease-out; }
+  .result h2 { margin: 0 0 6px; font-size: 1.2rem; }
+  .result.ok { border-color: var(--accent); }
+  .result.ok h2 { color: var(--accent); }
+  .result.err { border-color: #ff8f8f; color: #ffd1d1; }
+  .result.work h2::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 10px; border-radius: 50%; border: 2px solid var(--violet); border-top-color: transparent; animation: spin .8s linear infinite; vertical-align: -1px; }
+  .file { font: .85rem var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+  .hint { color: var(--muted); font-size: .92rem; }
+  .tip { display: flex; gap: 10px; background: #c6ff4d14; border: 1px solid #c6ff4d40; border-radius: 12px; padding: 10px 12px; font-size: .93rem; margin-top: 12px; }
+  footer { margin-top: 28px; color: var(--muted); font-size: .9rem; text-align: center; }
+  footer a { color: var(--violet); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg class="logo" viewBox="0 0 34 34" aria-hidden="true">
+      <rect x="1" y="6" width="32" height="22" rx="8" fill="#9d8cff"/>
+      <rect x="10" y="10" width="14" height="11" rx="2" fill="#12102a"/>
+      <rect x="12" y="12" width="10" height="7" rx="1" fill="#c6ff4d"/>
+      <path d="M4.5 16h4M6.5 14v4" stroke="#12102a" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="27" cy="14.5" r="1.4" fill="#12102a"/><circle cx="29.3" cy="18" r="1.4" fill="#12102a"/>
+    </svg>
+    <div class="brand">Pokémon Offese 2<small>aggiornamento del gioco</small></div>
+  </header>
+
+  <p class="eyebrow">Nuova versione</p>
+  <h1>Aggiorna il gioco <em>senza perdere la partita</em></h1>
+  <p class="lead">Scegli il file del gioco che hai già: la pagina lo aggiorna qui sul tuo dispositivo e te lo restituisce. Niente viene caricato su internet.</p>
+
+  <div class="card" id="latest-card" hidden>
+    <div class="version"><b id="latest-version"></b><span id="latest-date"></span></div>
+    <ul class="notes" id="latest-notes" hidden></ul>
+  </div>
+
+  <div class="card">
+    <ol class="how">
+      <li><div>Premi il pulsante e scegli il file <strong>.gba</strong> di Pokémon Offese 2 che usi adesso</div></li>
+      <li><div>Aspetta un paio di secondi e <strong>scarica</strong> il gioco aggiornato</div></li>
+      <li><div>Apri il nuovo file nell'emulatore: il salvataggio resta quello di prima</div></li>
+    </ol>
+  </div>
+
+  <button type="button" class="primary" id="pick" disabled>Scegli il file del gioco</button>
+  <input type="file" id="file" hidden>
+
+  <div class="result" id="result" hidden>
+    <h2 id="result-title"></h2>
+    <p id="result-text"></p>
+    <p class="file" id="result-file" hidden></p>
+    <button type="button" class="primary" id="download" hidden>Scarica il gioco aggiornato</button>
+    <button type="button" class="ghost" id="download-new" hidden></button>
+    <div class="tip" id="result-tip" hidden><span>💡</span><span>Il file ha lo stesso nome di prima apposta: mettilo al posto di quello vecchio (o aprilo dalla stessa cartella) e l'emulatore ritrova il tuo salvataggio. Se il salvataggio non compare, non cancellare niente e scrivi a chi ti ha dato il gioco.</span></div>
+  </div>
+
+  <footer>
+    Devi tirare fuori il salvataggio da Lemuroid? <a href="../">Vai alla guida</a>
+  </footer>
+</main>
+
+<script type="module">
+import { applyBps, BpsError } from "./bps.js";
+
+const $ = (id) => document.getElementById(id);
+const pick = $("pick");
+const fileInput = $("file");
+let manifest = null;
+let output = null; // { bytes, sameName, newName }
+
+function show(kind, title, text, fileLine = "") {
+  $("result").hidden = false;
+  $("result").className = `result ${kind}`;
+  $("result-title").textContent = title;
+  $("result-text").textContent = text;
+  $("result-file").textContent = fileLine;
+  $("result-file").hidden = !fileLine;
+  for (const id of ["download", "download-new", "result-tip"]) $(id).hidden = true;
+}
+
+function formatDate(iso) {
+  const d = new Date(iso + "T12:00:00");
+  return isNaN(d) ? "" : d.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+}
+
+async function sha1Hex(bytes) {
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-1", bytes));
+  return [...digest].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function save(bytes, name) {
+  const url = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
+
+async function loadManifest() {
+  try {
+    const res = await fetch(`manifest.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(res.status);
+    manifest = await res.json();
+  } catch {
+    show("err", "Aggiornamento non disponibile", "Non riesco a leggere le informazioni sull'ultima versione. Controlla la connessione e ricarica la pagina.");
+    return;
+  }
+  $("latest-card").hidden = false;
+  $("latest-version").textContent = `v${manifest.latest.version}`;
+  $("latest-date").textContent = formatDate(manifest.latest.date);
+  const notes = manifest.latest.notes ?? [];
+  $("latest-notes").hidden = notes.length === 0;
+  $("latest-notes").replaceChildren(...notes.map((n) => Object.assign(document.createElement("li"), { textContent: n })));
+  pick.disabled = false;
+}
+
+async function handle(file) {
+  output = null;
+  pick.disabled = true;
+  try {
+    show("work", "Controllo il file…", "", file.name);
+    const source = new Uint8Array(await file.arrayBuffer());
+    const digest = await sha1Hex(source);
+    const latest = manifest.latest;
+
+    if (digest === latest.sha1) {
+      show("ok", "Sei già aggiornato ✓", `Questo file è già la versione v${latest.version}: non devi fare niente.`, file.name);
+      return;
+    }
+    const patch = manifest.patches.find((p) => p.from_sha1 === digest);
+    if (!patch) {
+      show(
+        "err",
+        "Non riconosco questo file",
+        "Non è una versione di Pokémon Offese 2 che so aggiornare. Controlla di aver scelto il file .gba giusto (non il salvataggio); se è quello, chiedi la versione nuova a chi ti ha dato il gioco.",
+        file.name,
+      );
+      return;
+    }
+
+    show("work", `Aggiorno da v${patch.from_version} a v${latest.version}…`, "Scarico l'aggiornamento e lo applico.", file.name);
+    const res = await fetch(patch.file, { cache: "no-store" });
+    if (!res.ok) throw new Error("download dell'aggiornamento non riuscito");
+    const bytes = applyBps(source, new Uint8Array(await res.arrayBuffer()));
+    if ((await sha1Hex(bytes)) !== latest.sha1) throw new BpsError("il risultato non supera il controllo");
+
+    const newName = `PokemonOffese2_v${latest.version}.gba`;
+    output = { bytes, sameName: file.name, newName };
+    show("ok", `Pronto: v${latest.version} ✓`, `Aggiornato da v${patch.from_version}. Ora scarica il file.`, file.name);
+    $("download").hidden = false;
+    $("result-tip").hidden = false;
+    if (newName !== file.name) {
+      $("download-new").hidden = false;
+      $("download-new").textContent = `Oppure scaricalo come ${newName}`;
+    }
+  } catch (e) {
+    console.error(e);
+    const detail = e instanceof BpsError ? e.message : (e?.message ?? String(e));
+    show("err", "Qualcosa è andato storto", `Il tuo file non è stato toccato. Ricarica la pagina e riprova (${detail}).`, file.name);
+  } finally {
+    pick.disabled = false;
+  }
+}
+
+pick.addEventListener("click", () => {
+  fileInput.value = "";
+  fileInput.click();
+});
+fileInput.addEventListener("change", () => {
+  const file = fileInput.files?.[0];
+  if (file) handle(file);
+});
+$("download").addEventListener("click", () => output && save(output.bytes, output.sameName));
+$("download-new").addEventListener("click", () => output && save(output.bytes, output.newName));
+
+loadManifest();
+</script>
+</body>
+</html>
