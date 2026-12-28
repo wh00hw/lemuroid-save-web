@@ -2,6 +2,7 @@ import { Adb, AdbDaemonTransport, LinuxFileType } from "@yume-chan/adb";
 import AdbWebCredentialStore from "@yume-chan/adb-credential-web";
 import { AdbDaemonWebUsbDevice, AdbDaemonWebUsbDeviceManager } from "@yume-chan/adb-daemon-webusb";
 import { ReadableStream } from "@yume-chan/stream-extra";
+import { makeGogbaBackup } from "./gogba.js";
 
 // Pacchetti in cui cercare i salvataggi (versione Play/GitHub e build di debug).
 const PACKAGES = ["com.swordfish.lemuroid", "com.swordfish.lemuroid.debug"];
@@ -226,6 +227,18 @@ function fileRow(file, dir, { restorable }) {
         run(`Scarico ${file.name}…`, async () => {
           saveToDisk(await readFile(path), savName);
           return `Scaricato: ${savName}`;
+        }),
+      ),
+    );
+  }
+
+  if (isSrm) {
+    actions.append(
+      button("Per GoGBA (.zip)", "", () =>
+        run(`Preparo ${file.name} per GoGBA…`, async () => {
+          const backup = makeGogbaBackup(savName, await readFile(path));
+          saveToDisk(backup.bytes, backup.filename);
+          return `Scaricato: ${backup.filename}. In GoGBA importalo dal menu di backup.`;
         }),
       ),
     );
