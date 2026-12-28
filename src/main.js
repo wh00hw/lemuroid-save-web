@@ -2,7 +2,7 @@ import { Adb, AdbDaemonTransport, LinuxFileType } from "@yume-chan/adb";
 import AdbWebCredentialStore from "@yume-chan/adb-credential-web";
 import { AdbDaemonWebUsbDevice, AdbDaemonWebUsbDeviceManager } from "@yume-chan/adb-daemon-webusb";
 import { ReadableStream } from "@yume-chan/stream-extra";
-import { makeGogbaBackup } from "./gogba.js";
+import { makeGogbaBackup } from "../site/shared/gogba.js";
 
 // Pacchetti in cui cercare i salvataggi (versione Play/GitHub e build di debug).
 const PACKAGES = ["com.swordfish.lemuroid", "com.swordfish.lemuroid.debug"];
@@ -212,36 +212,28 @@ function fileRow(file, dir, { restorable }) {
   const isSrm = /\.srm$/i.test(file.name);
   const savName = isSrm ? file.name.replace(/\.srm$/i, ".sav") : file.name;
 
-  actions.append(
-    button(isSrm ? "Scarica (.srm)" : "Scarica", "primary", () =>
+  const download = (label, cls, name) =>
+    button(label, cls, () =>
       run(`Scarico ${file.name}…`, async () => {
-        saveToDisk(await readFile(path), file.name);
-        return `Scaricato: ${file.name}`;
+        saveToDisk(await readFile(path), name);
+        return `Scaricato: ${name}`;
       }),
-    ),
-  );
-
-  if (isSrm) {
-    actions.append(
-      button("Scarica come .sav", "", () =>
-        run(`Scarico ${file.name}…`, async () => {
-          saveToDisk(await readFile(path), savName);
-          return `Scaricato: ${savName}`;
-        }),
-      ),
     );
-  }
 
   if (isSrm) {
     actions.append(
-      button("Per GoGBA (.zip)", "", () =>
+      button("Scarica per GoGBA", "primary", () =>
         run(`Preparo ${file.name} per GoGBA…`, async () => {
           const backup = makeGogbaBackup(savName, await readFile(path));
           saveToDisk(backup.bytes, backup.filename);
-          return `Scaricato: ${backup.filename}. In GoGBA importalo dal menu di backup.`;
+          return `Scaricato: ${backup.filename}. Ora segui i passi «Dopo aver scaricato».`;
         }),
       ),
+      download("File .srm", "", file.name),
+      download("File .sav", "", savName),
     );
+  } else {
+    actions.append(download("Scarica", "primary", file.name));
   }
 
   if (canShareFiles()) {

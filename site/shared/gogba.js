@@ -96,3 +96,50 @@ export function makeGogbaBackup(saveName, saveBytes, now = new Date()) {
   const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
   return { bytes, filename: `gogba_backup_${stamp}.zip` };
 }
+
+/**
+ * Legge uno zip di backup GoGBA e restituisce i salvataggi contenuti.
+ * @param {Uint8Array} zip
+ * @returns {Promise<{name: string, bytes: Uint8Array}[]>}
+ */
+export async function readGogbaBackup(zip) {
+  const view = new DataView(zip.buffer, zip.byteOffset, zip.byteLength);
+  let end = -1;
+  for (let i = zip.length - 22; i >= Math.max(0, zip.length - 65557); i--) {
+    if (view.getUint32(i, true) === 0x06054b50) {
+      end = i;
+      break;
+    }
+  }
+  if (end < 0) throw new Error("non è un file zip valido");
+  const count = view.getUint16(end + 10, true);
+  let pos = view.getUint32(end + 16, true);
+  const dec = new TextDecoder();
+  const saves = [];
+  for (let n = 0; n < count; n++) {
+    if (view.getUint32(pos, true) !== 0x02014b50) throw new Error("zip danneggiato");
+    const method = view.getUint16(pos + 10, true);
+    const compressedSize = view.getUint32(pos + 20, true);
+    const nameLen = view.getUint16(pos + 28, true);
+    const extraLen = view.getUint16(pos + 30, true);
+    const commentLen = view.getUint16(pos + 32, true);
+    const localOffset = view.getUint32(pos + 42, true);
+    const name = dec.decode(zip.subarray(pos + 46, pos + 46 + nameLen));
+    pos += 46 + nameLen + extraLen + commentLen;
+
+    if (!/^saves\/[^/]+$/.test(name)) continue;
+    const dataStart = localOffset + 30 + view.getUint16(localOffset + 26, true) + view.getUint16(localOffset + 28, true);
+    const raw = zip.subarray(dataStart, dataStart + compressedSize);
+    let bytes;
+    if (method === 0) {
+      bytes = raw.slice();
+    } else if (method === 8) {
+      const stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    } else {
+      throw new Error("compressione dello zip non supportata");
+    }
+    saves.push({ name: name.slice("saves/".length), bytes });
+  }
+  return saves;
+}

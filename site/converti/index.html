@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Converti un salvataggio · Pokémon Offese 2</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12102a">
+<link rel="stylesheet" href="../style.css?v=2">
+</head>
+<body>
+<main class="page">
+  <header>
+    <svg class="logo" viewBox="0 0 34 34" aria-hidden="true">
+      <rect x="1" y="6" width="32" height="22" rx="8" fill="#9d8cff"/>
+      <rect x="10" y="10" width="14" height="11" rx="2" fill="#12102a"/>
+      <rect x="12" y="12" width="10" height="7" rx="1" fill="#c6ff4d"/>
+      <path d="M4.5 16h4M6.5 14v4" stroke="#12102a" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="27" cy="14.5" r="1.4" fill="#12102a"/><circle cx="29.3" cy="18" r="1.4" fill="#12102a"/>
+    </svg>
+    <div class="brand">Converti un salvataggio<small><a href="../">← Pokémon Offese 2</a></small></div>
+  </header>
+
+  <p class="eyebrow">Strumenti</p>
+  <h1>Da <em>.sav</em> a GoGBA e ritorno</h1>
+  <p class="lead">iPhone (Delta) e gli altri emulatori usano un file <kbd>.sav</kbd>; GoGBA su Android usa un pacchetto <kbd>.zip</kbd>. Qui passi dall'uno all'altro. Il file resta sul tuo dispositivo.</p>
+
+  <div class="card">
+    <h2 class="sec">Ho un .sav (o .srm) → mi serve lo zip per GoGBA</h2>
+    <label for="rom-name">Nome del file del gioco su quel telefono (GoGBA abbina il salvataggio a questo nome)</label>
+    <input type="text" id="rom-name" value="PokemonOffese2_v1.0.gba" autocapitalize="off" autocomplete="off" spellcheck="false">
+    <p style="margin-top:12px"><button type="button" class="primary wide" id="to-zip">Scegli il file .sav</button></p>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">Ho lo zip di GoGBA → mi serve il .sav</h2>
+    <p class="hint">Estrae il salvataggio dal backup, pronto per Delta o per un altro emulatore.</p>
+    <button type="button" class="primary wide" id="to-sav">Scegli il file .zip</button>
+  </div>
+
+  <div class="result" id="result" hidden>
+    <h2 id="result-title"></h2>
+    <p id="result-text"></p>
+  </div>
+  <input type="file" id="file" hidden>
+</main>
+<script type="module">
+import { makeGogbaBackup, readGogbaBackup } from "../shared/gogba.js";
+import { saveFile } from "../shared/platform.js";
+
+const $ = (id) => document.getElementById(id);
+const input = $("file");
+
+function show(kind, title, text) {
+  $("result").hidden = false;
+  $("result").className = `result ${kind}`;
+  $("result-title").textContent = title;
+  $("result-text").textContent = text;
+}
+
+function choose(handler) {
+  input.value = "";
+  input.onchange = async () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      await handler(file, new Uint8Array(await file.arrayBuffer()));
+    } catch (e) {
+      console.error(e);
+      show("err", "Non ci sono riuscito", e?.message ?? String(e));
+    }
+  };
+  input.click();
+}
+
+$("to-zip").addEventListener("click", () =>
+  choose((file, bytes) => {
+    if (bytes[0] === 0x50 && bytes[1] === 0x4b) throw new Error("questo è già uno zip: usa il secondo pulsante");
+    const rom = $("rom-name").value.trim().replace(/\.(gba|sav|srm)$/i, "");
+    if (!rom) throw new Error("scrivi il nome del file del gioco");
+    const backup = makeGogbaBackup(`${rom}.sav`, bytes);
+    saveFile(backup.bytes, backup.filename);
+    show("ok", "Zip pronto ✓", `${backup.filename} contiene il salvataggio come ${rom}.sav: si importa dal backup di GoGBA.`);
+  }),
+);
+
+$("to-sav").addEventListener("click", () =>
+  choose(async (file, bytes) => {
+    const saves = await readGogbaBackup(bytes);
+    if (saves.length === 0) throw new Error("in questo zip non ci sono salvataggi");
+    for (const s of saves) saveFile(s.bytes, s.name);
+    show("ok", "Salvataggio estratto ✓", `Scaricato: ${saves.map((s) => s.name).join(", ")}`);
+  }),
+);
+</script>
+</body>
+</html>

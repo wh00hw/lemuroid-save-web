@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Da Lemuroid a GoGBA · Pokémon Offese 2</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12102a">
+<link rel="stylesheet" href="../style.css?v=2">
+</head>
+<body>
+<main>
+  <header>
+    <svg class="logo" viewBox="0 0 34 34" aria-hidden="true">
+      <rect x="1" y="6" width="32" height="22" rx="8" fill="#9d8cff"/>
+      <rect x="10" y="10" width="14" height="11" rx="2" fill="#12102a"/>
+      <rect x="12" y="12" width="10" height="7" rx="1" fill="#c6ff4d"/>
+      <path d="M4.5 16h4M6.5 14v4" stroke="#12102a" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="27" cy="14.5" r="1.4" fill="#12102a"/><circle cx="29.3" cy="18" r="1.4" fill="#12102a"/>
+    </svg>
+    <div class="brand">Da Lemuroid a GoGBA<small><a href="../">← Pokémon Offese 2</a></small></div>
+  </header>
+
+  <ol class="stepper" id="stepper" hidden aria-label="Avanzamento">
+    <li><div class="bar"></div><div class="lbl">Prepara</div></li>
+    <li><div class="bar"></div><div class="lbl">Chiudi</div></li>
+    <li><div class="bar"></div><div class="lbl">Collega</div></li>
+    <li><div class="bar"></div><div class="lbl">Scarica</div></li>
+  </ol>
+
+  <!-- 0. benvenuto -->
+  <section class="step" data-step="0">
+    <p class="eyebrow">Press start</p>
+    <h1>Porta la tua partita <em>da Lemuroid a GoGBA</em></h1>
+    <p class="lead">Lemuroid non lascia esportare il salvataggio: lo tiriamo fuori noi, passo passo, e lo prepariamo per GoGBA. Non si installa niente e il file non passa da internet.</p>
+
+    <div id="unsupported" class="warn" hidden>
+      <strong>Questo browser non va bene.</strong> Serve <strong>Google Chrome</strong> (o Edge) su computer o su un telefono Android. Safari e Firefox non possono parlare con il telefono via USB.
+      <br><button type="button" id="copy-link">Copia il link da aprire in Chrome</button>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow" style="color:var(--violet)">Cosa ti serve</p>
+      <ul class="need">
+        <li><div class="ico">📱</div><div><b>Il telefono con il gioco</b><span>quello dove giochi su Lemuroid</span></div></li>
+        <li><div class="ico">💻</div><div><b>Un secondo dispositivo</b><span>un computer o il telefono Android di un amico: questa pagina va aperta lì</span></div></li>
+        <li><div class="ico">🔌</div><div><b>Un cavo USB</b><span>di quelli che trasferiscono dati, non solo carica</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 1. debug usb -->
+  <section class="step" data-step="1" hidden>
+    <p class="eyebrow">Passo 1 di 4</p>
+    <h1>Attiva il <em>Debug USB</em></h1>
+    <p class="lead">Sul telefono con il gioco. Si fa una volta sola e si può spegnere quando hai finito.</p>
+
+    <div class="art">
+      <svg viewBox="0 0 240 150" aria-hidden="true">
+        <rect x="80" y="6" width="80" height="138" rx="12" fill="#211d4d" stroke="#3a3480" stroke-width="2"/>
+        <rect x="88" y="20" width="64" height="12" rx="3" fill="#3a3480"/>
+        <rect x="88" y="38" width="64" height="12" rx="3" fill="#3a3480"/>
+        <rect x="88" y="56" width="64" height="16" rx="4" fill="#c6ff4d"/>
+        <text x="120" y="67.5" text-anchor="middle" font-family="monospace" font-size="8" font-weight="700" fill="#14210a">Numero build</text>
+        <rect x="88" y="78" width="64" height="12" rx="3" fill="#3a3480"/>
+        <circle class="tap" cx="146" cy="64" r="9" fill="#ff7ac3"/>
+        <circle cx="146" cy="64" r="5" fill="#ff7ac3"/>
+        <text x="190" y="70" font-family="monospace" font-size="22" font-weight="700" fill="#ff7ac3">×7</text>
+      </svg>
+    </div>
+
+    <div class="card">
+      <div class="tabs" role="tablist" id="brand-tabs">
+        <button type="button" role="tab" data-brand="stock" aria-selected="true">Pixel / Motorola / altri</button>
+        <button type="button" role="tab" data-brand="samsung" aria-selected="false">Samsung</button>
+        <button type="button" role="tab" data-brand="xiaomi" aria-selected="false">Xiaomi / Redmi / POCO</button>
+        <button type="button" role="tab" data-brand="oppo" aria-selected="false">OnePlus / Oppo / Realme</button>
+      </div>
+      <ol class="how" data-brand-panel="stock">
+        <li><div>Apri <kbd>Impostazioni</kbd> → <kbd>Informazioni sul telefono</kbd></div></li>
+        <li><div>Tocca <strong>7 volte</strong> <kbd>Numero build</kbd> finché compare «Ora sei uno sviluppatore»</div></li>
+        <li><div>Torna in <kbd>Impostazioni</kbd> → <kbd>Sistema</kbd> → <kbd>Opzioni sviluppatore</kbd></div></li>
+        <li><div>Accendi <kbd>Debug USB</kbd> e conferma</div></li>
+      </ol>
+      <ol class="how" data-brand-panel="samsung" hidden>
+        <li><div>Apri <kbd>Impostazioni</kbd> → <kbd>Informazioni sul telefono</kbd> → <kbd>Informazioni software</kbd></div></li>
+        <li><div>Tocca <strong>7 volte</strong> <kbd>Versione build</kbd> finché compare «Modalità sviluppatore attivata»</div></li>
+        <li><div>Torna in <kbd>Impostazioni</kbd> e scorri fino in fondo: <kbd>Opzioni sviluppatore</kbd></div></li>
+        <li><div>Accendi <kbd>Debug USB</kbd> e conferma</div></li>
+      </ol>
+      <ol class="how" data-brand-panel="xiaomi" hidden>
+        <li><div>Apri <kbd>Impostazioni</kbd> → <kbd>Info sistema</kbd></div></li>
+        <li><div>Tocca <strong>7 volte</strong> <kbd>Versione MIUI</kbd> (o <kbd>Versione HyperOS</kbd>)</div></li>
+        <li><div>Torna in <kbd>Impostazioni</kbd> → <kbd>Impostazioni aggiuntive</kbd> → <kbd>Opzioni sviluppatore</kbd></div></li>
+        <li><div>Accendi <kbd>Debug USB</kbd> e conferma</div></li>
+      </ol>
+      <ol class="how" data-brand-panel="oppo" hidden>
+        <li><div>Apri <kbd>Impostazioni</kbd> → <kbd>Info sul dispositivo</kbd> → <kbd>Versione</kbd></div></li>
+        <li><div>Tocca <strong>7 volte</strong> <kbd>Numero build</kbd></div></li>
+        <li><div>Torna in <kbd>Impostazioni</kbd> → <kbd>Sistema</kbd> (o <kbd>Impostazioni aggiuntive</kbd>) → <kbd>Opzioni sviluppatore</kbd></div></li>
+        <li><div>Accendi <kbd>Debug USB</kbd> e conferma</div></li>
+      </ol>
+    </div>
+    <p class="hint">Non trovi la voce? Cerca «build» e poi «debug» nella barra di ricerca delle Impostazioni.</p>
+  </section>
+
+  <!-- 2. chiudi il gioco -->
+  <section class="step" data-step="2" hidden>
+    <p class="eyebrow">Passo 2 di 4</p>
+    <h1>Salva ed <em>esci dal gioco</em></h1>
+    <p class="lead">Così Lemuroid scrive il salvataggio sul telefono e qui troviamo la versione più recente.</p>
+
+    <div class="art">
+      <svg viewBox="0 0 240 150" aria-hidden="true">
+        <rect x="80" y="6" width="80" height="138" rx="12" fill="#211d4d" stroke="#3a3480" stroke-width="2"/>
+        <rect x="88" y="18" width="64" height="44" rx="4" fill="#0e0c24"/>
+        <text x="120" y="38" text-anchor="middle" font-family="monospace" font-size="8" font-weight="700" fill="#c6ff4d">SALVATO</text>
+        <path class="pulse" d="M112 48l5 5 11-11" fill="none" stroke="#c6ff4d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="88" y="70" width="29" height="26" rx="4" fill="#3a3480"/>
+        <rect x="123" y="70" width="29" height="26" rx="4" fill="#3a3480"/>
+        <rect x="88" y="102" width="29" height="26" rx="4" fill="#3a3480"/>
+        <rect x="123" y="102" width="29" height="26" rx="4" fill="#3a3480"/>
+        <path d="M196 60l-22 15 22 15" fill="none" stroke="#ff7ac3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="card">
+      <ol class="how">
+        <li><div><strong>Salva dentro il gioco</strong>, dal suo menu, come fai di solito</div></li>
+        <li><div>Premi <strong>indietro</strong> e torna all'elenco dei giochi di Lemuroid</div></li>
+      </ol>
+    </div>
+    <div class="tip"><span>💡</span><span>Se sei bloccato e non riesci a salvare va bene lo stesso: esci dal gioco e vai avanti.</span></div>
+  </section>
+
+  <!-- 3. collega -->
+  <section class="step" data-step="3" hidden>
+    <p class="eyebrow">Passo 3 di 4</p>
+    <h1>Collega il <em>cavo</em></h1>
+    <p class="lead">Dal telefono con il gioco a questo dispositivo. Tieni il telefono sbloccato.</p>
+
+    <div class="art">
+      <svg viewBox="0 0 240 130" aria-hidden="true">
+        <rect x="14" y="10" width="62" height="110" rx="10" fill="#211d4d" stroke="#3a3480" stroke-width="2"/>
+        <rect x="22" y="40" width="46" height="34" rx="5" fill="#2a2560" stroke="#9d8cff"/>
+        <text x="45" y="52" text-anchor="middle" font-family="monospace" font-size="5.5" fill="#f4f2ff">Debug USB?</text>
+        <rect class="pulse" x="27" y="58" width="36" height="11" rx="3" fill="#c6ff4d"/>
+        <text x="45" y="66" text-anchor="middle" font-family="monospace" font-size="6" font-weight="700" fill="#14210a">Consenti</text>
+        <path class="dash" d="M76 100c40 20 60 20 88 0" fill="none" stroke="#c6ff4d" stroke-width="3" stroke-linecap="round"/>
+        <rect x="150" y="24" width="78" height="56" rx="6" fill="#211d4d" stroke="#3a3480" stroke-width="2"/>
+        <rect x="158" y="32" width="62" height="40" rx="2" fill="#0e0c24"/>
+        <rect x="166" y="44" width="46" height="14" rx="4" fill="#c6ff4d"/>
+        <path d="M140 92h98l-8 10h-82z" fill="#2a2560" stroke="#3a3480" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div class="card">
+      <ol class="how">
+        <li><div>Premi <strong>Collega il telefono</strong> qui sotto</div></li>
+        <li><div>Nella finestra che si apre <strong>scegli il telefono</strong> e premi «Connetti»</div></li>
+        <li><div>Sul telefono compare «Consentire debug USB?»: tocca <strong>Consenti</strong></div></li>
+      </ol>
+    </div>
+    <details class="more">
+      <summary>Il telefono non compare nell'elenco?</summary>
+      <p class="hint">• Prova un altro cavo: molti servono solo a caricare.<br>• Controlla che il Debug USB sia acceso (passo 1) e stacca e riattacca il cavo.<br>• Tra due telefoni, prova a girare il cavo o a ricollegarlo.<br>• Su Windows può servire il driver USB del produttore del telefono.<br>• Se sul computer è aperto Android Studio o un altro programma adb, chiudilo.</p>
+    </details>
+  </section>
+
+  <!-- 4. salvataggi -->
+  <section class="step" data-step="4" hidden>
+    <p class="eyebrow">Passo 4 di 4</p>
+    <h1>Ecco i tuoi <em>salvataggi</em></h1>
+    <div class="device" id="device-line">
+      <span><span class="dot"></span>Collegato a <strong id="device-name"></strong></span>
+      <span><button id="refresh" type="button" class="ghost">Aggiorna</button> <button id="disconnect" type="button" class="ghost">Scollega</button></span>
+    </div>
+
+    <div id="results">
+      <p id="no-lemuroid" class="warn" hidden>Non trovo i dati di Lemuroid su questo telefono. Controlla che sia installato e di aver avviato il gioco almeno una volta, poi premi «Aggiorna».</p>
+      <p id="no-saves" class="warn" hidden>Lemuroid c'è, ma non ha ancora salvataggi. Salva dentro il gioco, esci dal gioco e premi «Aggiorna».</p>
+
+      <div id="saves-box" hidden>
+        <p class="legend">Premi <strong>Scarica per GoGBA</strong> sul salvataggio del tuo gioco (il più recente è in alto), poi segui i tre passi qui sotto.</p>
+        <ul id="saves" class="files"></ul>
+        <div class="card" id="gogba-next">
+          <p class="eyebrow" style="color:var(--violet)">Dopo aver scaricato</p>
+          <ol class="how">
+            <li><div>Installa <strong>GoGBA</strong> dal Play Store e aggiungi il gioco: <strong>lo stesso file .gba</strong> che usavi in Lemuroid, senza rinominarlo</div></li>
+            <li><div>In GoGBA apri l'importazione del backup e scegli il file <kbd>gogba_backup_….zip</kbd> appena scaricato</div></li>
+            <li><div>Apri il gioco e controlla che la partita ci sia. <strong>Solo allora</strong> puoi disinstallare Lemuroid</div></li>
+          </ol>
+        </div>
+        <details class="more">
+          <summary>Cosa fanno gli altri pulsanti?</summary>
+          <p class="hint">• <strong>File .srm</strong>: il salvataggio originale di Lemuroid, da mandare a chi ti aiuta se sei bloccato.<br>• <strong>File .sav</strong>: lo stesso salvataggio con il nome che usano gli altri emulatori (per esempio Delta su iPhone).<br>• <strong>Invia</strong>: condivide il file direttamente su WhatsApp o Telegram.<br>• <strong>Sostituisci</strong>: rimette sul telefono un salvataggio corretto che ti hanno mandato. Prima viene scaricata in automatico una copia di quello attuale.</p>
+        </details>
+      </div>
+
+      <div id="states-box" hidden>
+        <details class="more">
+          <summary>Salvataggi rapidi (stati)</summary>
+          <p class="hint">Sono quelli fatti dal menu di Lemuroid, non dal gioco. Funzionano solo con Lemuroid.</p>
+          <ul id="states" class="files"></ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <p id="status" role="status" hidden></p>
+  <input id="file-picker" type="file" hidden>
+</main>
+
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <button type="button" id="back" class="ghost" hidden>Indietro</button>
+    <button type="button" id="next" class="primary next">Iniziamo</button>
+    <button type="button" id="connect" class="primary next" hidden>Collega il telefono</button>
+  </div>
+</nav>
+<script type="module" src="../app.js?v=6de32ab62b"></script>
+</body>
+</html>
