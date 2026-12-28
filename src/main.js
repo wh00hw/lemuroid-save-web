@@ -20,11 +20,39 @@ const filePicker = $("file-picker");
 let adb = null;
 let pkg = null;
 let busy = false;
+let step = 0;
+let statusTimer = 0;
+
+const NEXT_LABELS = ["Iniziamo", "Fatto, avanti", "Fatto, avanti"];
+
+function goTo(n) {
+  const back = n < step;
+  step = n;
+  for (const el of document.querySelectorAll(".step")) {
+    const active = Number(el.dataset.step) === n;
+    el.hidden = !active;
+    el.classList.toggle("back", active && back);
+  }
+  $("stepper").hidden = n === 0;
+  [...$("stepper").children].forEach((li, i) => {
+    li.classList.toggle("done", i < n - 1);
+    li.classList.toggle("current", i === n - 1);
+  });
+  $("back").hidden = n === 0 || n === 4;
+  $("next").hidden = n >= 3;
+  if (n < 3) $("next").textContent = NEXT_LABELS[n];
+  connectBtn.hidden = n !== 3;
+  $("nav").hidden = n === 4;
+  if (n !== 4) setStatus("");
+  window.scrollTo({ top: 0 });
+}
 
 function setStatus(text, kind = "info") {
   statusEl.textContent = text;
   statusEl.dataset.kind = kind;
   statusEl.hidden = !text;
+  clearTimeout(statusTimer);
+  if (text && kind === "ok") statusTimer = setTimeout(() => setStatus(""), 7000);
 }
 
 function baseDir(p = pkg) {
@@ -363,13 +391,11 @@ async function connect() {
   adb = new Adb(transport);
   adb.disconnected.then(onDisconnected, onDisconnected);
 
-  connectBtn.hidden = true;
-  disconnectBtn.hidden = false;
   $("device-name").textContent = device.name || device.serial;
-  $("device-line").hidden = false;
 
   setStatus("Cerco i salvataggi…", "work");
   await refresh();
+  goTo(4);
   return "";
 }
 
@@ -377,16 +403,34 @@ function onDisconnected() {
   if (!adb) return;
   adb = null;
   pkg = null;
-  connectBtn.hidden = false;
-  disconnectBtn.hidden = true;
-  $("device-line").hidden = true;
-  resultsEl.hidden = true;
-  setStatus("Telefono scollegato.", "info");
+  goTo(3);
+  setStatus("Telefono scollegato. Per ricominciare premi «Collega il telefono».", "info");
 }
 
 function init() {
+  $("next").addEventListener("click", () => goTo(step + 1));
+  $("back").addEventListener("click", () => goTo(step - 1));
+  for (const tab of $("brand-tabs").children) {
+    tab.addEventListener("click", () => {
+      for (const t of $("brand-tabs").children) t.setAttribute("aria-selected", String(t === tab));
+      for (const panel of document.querySelectorAll("[data-brand-panel]")) {
+        panel.hidden = panel.dataset.brandPanel !== tab.dataset.brand;
+      }
+    });
+  }
+  $("copy-link").addEventListener("click", async (e) => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      e.target.textContent = "Link copiato ✓";
+    } catch {
+      prompt("Copia questo link e aprilo in Chrome:", location.href);
+    }
+  });
+  goTo(0);
+
   if (!AdbDaemonWebUsbDeviceManager.BROWSER) {
     $("unsupported").hidden = false;
+    $("next").disabled = true;
     connectBtn.disabled = true;
     return;
   }
