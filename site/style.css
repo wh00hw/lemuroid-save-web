@@ -133,8 +133,8 @@ main.page { padding-bottom: 48px; }
 footer { margin-top: 28px; color: var(--muted); font-size: .9rem; text-align: center; }
 
 /* scelta del telefono */
-.platform { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--card2); border-radius: 16px; padding: 6px; margin: 16px 0; }
-.platform button { border: 0; background: transparent; border-radius: 12px; padding: 12px 8px; color: var(--muted); line-height: 1.25; }
+.platform { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--card2); border-radius: 16px; padding: 6px; margin: 16px 0; }
+.platform button { border: 0; background: transparent; border-radius: 12px; padding: 12px 4px; color: var(--muted); line-height: 1.25; }
 .platform button b { display: block; color: inherit; font-size: 1.02rem; }
 .platform button small { font: .72rem var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .platform button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }

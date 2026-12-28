@@ -6,7 +6,7 @@
 <title>Pokémon Offese 2 · Aggiornamenti e salvataggi</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#12102a">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main class="page">
@@ -23,14 +23,15 @@
 
   <p class="eyebrow">Press start</p>
   <h1>Cosa ti serve <em>oggi</em>?</h1>
-  <p class="lead">Prima dimmi con che telefono giochi, così ti mostro solo i passi giusti.</p>
+  <p class="lead">Prima dimmi con cosa giochi, così ti mostro solo i passi giusti.</p>
 
-  <div class="platform" role="group" aria-label="Che telefono usi per giocare?">
-    <button type="button" data-platform="ios" aria-pressed="false"><b>📱 iPhone</b><small>gioco con Delta</small></button>
-    <button type="button" data-platform="android" aria-pressed="false"><b>🤖 Android</b><small>gioco con GoGBA</small></button>
+  <div class="platform" role="group" aria-label="Con cosa giochi?">
+    <button type="button" data-platform="ios" aria-pressed="false"><b>📱 iPhone</b><small>Delta</small></button>
+    <button type="button" data-platform="android" aria-pressed="false"><b>🤖 Android</b><small>GoGBA</small></button>
+    <button type="button" data-platform="pc" aria-pressed="false"><b>💻 PC</b><small>mGBA</small></button>
   </div>
 
-  <p class="hint" data-for="none" style="text-align:center">Scegli il telefono qui sopra per iniziare.</p>
+  <p class="hint" data-for="none" style="text-align:center">Scegli qui sopra con cosa giochi per iniziare.</p>
 
   <div class="tasks" data-for="ios" hidden>
       <a class="task hot" href="aggiorna/?p=ios">
@@ -106,6 +107,45 @@
             <li><div>Scarica l'emulatore <strong>GoGBA</strong> dal Play Store</div></li>
             <li><div><strong>Chiedi il gioco a qualcuno del gruppo</strong>: chi ce l'ha già può mandarti il file <kbd>.gba</kbd> su WhatsApp o Telegram</div></li>
             <li><div>Scarica il file sul telefono, poi aprilo da <strong>GoGBA</strong></div></li>
+          </ol>
+          <p class="hint" style="margin-top:12px">Se ti arriva una versione vecchia non è un problema: torna qui e usa «Aggiorna il gioco».</p>
+        </div>
+      </details>
+  </div>
+
+  <div class="tasks" data-for="pc" hidden>
+      <a class="task hot" href="aggiorna/?p=pc">
+        <div class="task-head"><div class="ico">⬆️</div><div><b>Aggiorna il gioco <span class="badge" data-latest hidden></span></b><span class="sub">Passa all'ultima versione senza perdere la partita</span></div><div class="chev">›</div></div>
+      </a>
+      <details class="task">
+        <summary class="task-head"><div class="ico">🆘</div><div><b>Sono bloccato nel gioco</b><span class="sub">Mandami il salvataggio e te lo sistemo</span></div><div class="chev">›</div></summary>
+        <div class="task-body">
+          <ol class="how">
+            <li><div>Salva e <strong>chiudi mGBA</strong></div></li>
+            <li><div>Apri la cartella dove tieni il gioco: accanto al file <kbd>.gba</kbd> ce n'è uno con <strong>lo stesso nome</strong> che finisce in <kbd>.sav</kbd></div></li>
+            <li><div>Manda quel file <kbd>.sav</kbd> su WhatsApp o Telegram a chi ti ha dato il gioco, scrivendo dove sei bloccato</div></li>
+          </ol>
+          <p class="hint" style="margin-top:12px">Non vedi le estensioni? È il file piccolo (128 KB) con lo stesso nome del gioco.</p>
+        </div>
+      </details>
+      <details class="task">
+        <summary class="task-head"><div class="ico">📥</div><div><b>Mi hanno mandato un salvataggio sistemato</b><span class="sub">Rimettilo nel gioco</span></div><div class="chev">›</div></summary>
+        <div class="task-body">
+          <ol class="how">
+            <li><div><strong>Chiudi mGBA</strong></div></li>
+            <li><div>Rinomina il file ricevuto con <strong>lo stesso nome del gioco</strong>, lasciando <kbd>.sav</kbd> alla fine (per esempio <kbd>PokemonOffese2_v1.0.sav</kbd>)</div></li>
+            <li><div>Mettilo nella cartella del gioco, <strong>sostituendo</strong> quello che c'è, e riapri il gioco</div></li>
+          </ol>
+          <div class="tip" style="margin-top:12px"><span>⚠️</span><span>Il salvataggio ricevuto prende il posto di quello che hai adesso: se vuoi, prima fai una copia del vecchio.</span></div>
+        </div>
+      </details>
+      <details class="task">
+        <summary class="task-head"><div class="ico">🎮</div><div><b>Non ho il gioco</b><span class="sub">Cosa scaricare e a chi chiederlo</span></div><div class="chev">›</div></summary>
+        <div class="task-body">
+          <ol class="how">
+            <li><div>Scarica l'emulatore <strong>mGBA</strong> dal sito ufficiale <a href="https://mgba.io/downloads.html" target="_blank" rel="noopener">mgba.io</a>: è gratis, per Windows, Mac e Linux</div></li>
+            <li><div><strong>Chiedi il gioco a qualcuno del gruppo</strong>: chi ce l'ha già può mandarti il file <kbd>.gba</kbd> su WhatsApp o Telegram</div></li>
+            <li><div>Metti il file in una cartella tutta sua, poi in mGBA scegli <kbd>File → Load ROM</kbd></div></li>
           </ol>
           <p class="hint" style="margin-top:12px">Se ti arriva una versione vecchia non è un problema: torna qui e usa «Aggiorna il gioco».</p>
         </div>

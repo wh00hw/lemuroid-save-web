@@ -1,12 +1,13 @@
-// Ricorda se l'utente gioca su iPhone (Delta) o Android (GoGBA).
+// Ricorda se l'utente gioca su iPhone (Delta), Android (GoGBA) o PC (mGBA).
+// Il PC non viene mai indovinato: chi usa Android apre il sito dal computer per la guida Lemuroid.
 const KEY = "offese-platform";
 
 export function getPlatform() {
   const fromUrl = new URLSearchParams(location.search).get("p");
-  if (fromUrl === "ios" || fromUrl === "android") return fromUrl;
+  if (["ios", "android", "pc"].includes(fromUrl)) return fromUrl;
   try {
     const stored = localStorage.getItem(KEY);
-    if (stored === "ios" || stored === "android") return stored;
+    if (["ios", "android", "pc"].includes(stored)) return stored;
   } catch {}
   const ua = navigator.userAgent;
   if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "ios";

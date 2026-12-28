@@ -6,7 +6,7 @@
 <title>Aggiorna Pokémon Offese 2</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#12102a">
-<link rel="stylesheet" href="../style.css?v=2">
+<link rel="stylesheet" href="../style.css?v=3">
 </head>
 <body>
 <main class="page">
@@ -30,13 +30,16 @@
     <ul class="notes" id="latest-notes" hidden></ul>
   </div>
 
-  <div class="platform" role="group" aria-label="Che telefono usi per giocare?">
-    <button type="button" data-platform="ios" aria-pressed="false"><b>📱 iPhone</b><small>gioco con Delta</small></button>
-    <button type="button" data-platform="android" aria-pressed="false"><b>🤖 Android</b><small>gioco con GoGBA</small></button>
+  <div class="platform" role="group" aria-label="Con cosa giochi?">
+    <button type="button" data-platform="ios" aria-pressed="false"><b>📱 iPhone</b><small>Delta</small></button>
+    <button type="button" data-platform="android" aria-pressed="false"><b>🤖 Android</b><small>GoGBA</small></button>
+    <button type="button" data-platform="pc" aria-pressed="false"><b>💻 PC</b><small>mGBA</small></button>
   </div>
 
   <div class="tip" data-for="ios" hidden><span>🛟</span><span>Il file da scegliere è il <kbd>.gba</kbd> che avevi importato in Delta: di solito è ancora nell'app <strong>File</strong>, in <strong>Download</strong>. Se non lo trovi, chiedi la versione nuova a chi ti ha dato il gioco.</span></div>
   <div class="tip" data-for="android" hidden><span>🛟</span><span>Per sicurezza, prima di aggiornare <strong>esporta un backup da GoGBA</strong>: se qualcosa va storto la partita è al sicuro.</span></div>
+
+  <div class="tip" data-for="pc" hidden><span>🛟</span><span>Per sicurezza, prima di aggiornare <strong>fai una copia del file <kbd>.sav</kbd></strong> che sta accanto al gioco.</span></div>
 
   <p style="margin-top:16px"><button type="button" class="primary wide" id="pick" disabled>Scegli il file del gioco</button></p>
   <input type="file" id="file" hidden>
@@ -50,7 +53,7 @@
 
   <div class="card" id="after" hidden>
     <p class="eyebrow" style="color:var(--violet)">Dopo aver scaricato</p>
-    <div data-for="none"><p class="hint">Scegli qui sopra con che telefono giochi per vedere i passi.</p></div>
+    <div data-for="none"><p class="hint">Scegli qui sopra con cosa giochi per vedere i passi.</p></div>
     <div data-for="ios" hidden>
       <p class="hint">Delta vede la versione nuova come un gioco a parte, quindi la partita va spostata a mano. Sono quattro tocchi:</p>
       <ol class="how">
@@ -58,6 +61,13 @@
         <li><div><strong>Tieni premuto</strong> sul gioco <strong>vecchio</strong> → <kbd>Export Save File</kbd> → salvalo in <strong>File</strong></div></li>
         <li><div><strong>Tieni premuto</strong> sul gioco <strong>nuovo</strong> → <kbd>Import Save File</kbd> → scegli quel file</div></li>
         <li><div>Apri il gioco nuovo e controlla che la partita ci sia. <strong>Solo allora</strong> elimina quello vecchio</div></li>
+      </ol>
+    </div>
+    <div data-for="pc" hidden>
+      <ol class="how">
+        <li><div><strong>Chiudi mGBA</strong></div></li>
+        <li><div>Il file scaricato ha <strong>lo stesso nome</strong> di quello vecchio: spostalo nella cartella del gioco e <strong>sostituisci</strong> il vecchio</div></li>
+        <li><div>Riapri il gioco in mGBA: la partita è quella di prima, perché il file <kbd>.sav</kbd> accanto ha lo stesso nome</div></li>
       </ol>
     </div>
     <div data-for="android" hidden>
@@ -173,7 +183,7 @@ fileInput.addEventListener("change", () => {
   if (file) handle(file);
 });
 // Su iPhone (Delta) il gioco nuovo è una voce a parte: nome nuovo, così si distingue dal vecchio.
-// Su Android (GoGBA) il salvataggio segue il nome del file: stesso nome di prima.
+// Su Android (GoGBA) e PC (mGBA) il salvataggio segue il nome del file: stesso nome di prima.
 $("download").addEventListener("click", () => {
   if (!output) return;
   saveFile(output.bytes, getPlatform() === "ios" ? output.newName : output.sameName);
