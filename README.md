@@ -23,3 +23,12 @@ oppure pubblica la cartella su qualunque hosting statico con HTTPS.
 
 - Chrome o Edge (computer o Android). Niente Safari/Firefox.
 - Debug USB attivo sul telefono e cavo dati.
+
+## Pagina «Aggiorna il gioco» (`site/aggiorna/`)
+
+Aggiorna Pokémon Offese 2 nel browser: l'utente sceglie la ROM che ha già, la pagina la riconosce
+dall'impronta SHA-1, applica la patch BPS giusta e restituisce la versione nuova. La ROM non viene
+mai pubblicata: qui ci sono solo le patch (`patches/*.bps`) e `manifest.json`.
+
+Patch e manifest li genera e li pubblica il repo del gioco con `make publish`
+(`dev_scripts/publish_release.py`), da lanciare dopo `make release`.
