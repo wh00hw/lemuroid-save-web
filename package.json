@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --minify --format=esm --target=chrome120 --outfile=site/app.js"
+    "build": "node build.mjs"
   },
   "keywords": [],
   "author": "",

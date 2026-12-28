@@ -431,6 +431,7 @@ function init() {
   if (!AdbDaemonWebUsbDeviceManager.BROWSER) {
     $("unsupported").hidden = false;
     $("next").disabled = true;
+    $("next").textContent = "Serve Chrome per continuare";
     connectBtn.disabled = true;
     return;
   }
